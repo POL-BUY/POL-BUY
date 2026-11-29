@@ -2324,3 +2324,749 @@ document.addEventListener("click", event => {
 /* LANCEMENT FINAL */
 
 startPOLBuyEvents();
+
+/* =====================================================
+   POL BUY — SYSTÈME COMPLET DE CODES PROMO
+   À COLLER À LA FIN DE APP.JS
+===================================================== */
+
+let polAppliedPromo = null;
+
+/* ---------- CALCULS ---------- */
+
+function polDiscountRate() {
+  const seasonal = getSeasonalDiscount();
+  const promo = polAppliedPromo
+    ? Number(polAppliedPromo.discountPercent || 0) / 100
+    : 0;
+
+  // On applique la meilleure réduction, sans cumul.
+  return Math.max(seasonal, promo);
+}
+
+getDiscountedSubtotal = function () {
+  return Number(
+    (cartSubtotal() * (1 - polDiscountRate())).toFixed(2)
+  );
+};
+
+shippingCost = function () {
+  if (!cart.length) return 0;
+
+  if (
+    seasonalCurrentEvent ||
+    polAppliedPromo?.freeShipping ||
+    cartSubtotal() >= FREE_SHIPPING_FROM
+  ) {
+    return 0;
+  }
+
+  return SHIPPING_PRICE;
+};
+
+cartTotal = function () {
+  return Number(
+    (getDiscountedSubtotal() + shippingCost()).toFixed(2)
+  );
+};
+
+/* ---------- RECHERCHE ET VALIDATION ---------- */
+
+async function polFindPromo(code) {
+  const snap = await getDocs(
+    query(
+      collection(db, "promoCodes"),
+      where("code", "==", code.toUpperCase())
+    )
+  );
+
+  if (snap.empty) return null;
+
+  const found = snap.docs[0];
+
+  return {
+    id: found.id,
+    ...found.data()
+  };
+}
+
+function polPromoError(promo) {
+  if (!promo) return "Ce code promo n'existe pas.";
+
+  if (!promo.active) return "Ce code promo est désactivé.";
+
+  if (
+    promo.expiresAt &&
+    new Date(promo.expiresAt + "T23:59:59") < new Date()
+  ) {
+    return "Ce code promo est expiré.";
+  }
+
+  const max = Number(promo.maxUses || 0);
+  const used = Number(promo.usageCount || 0);
+
+  if (max > 0 && used >= max) {
+    return "Ce code promo a atteint sa limite d'utilisations.";
+  }
+
+  return null;
+}
+
+/* ---------- APPLIQUER UN CODE ---------- */
+
+async function polApplyPromo() {
+  const input = $("pol-promo-input");
+  const message = $("pol-promo-message");
+
+  if (!input || !message) return;
+
+  const code = input.value.trim().toUpperCase();
+
+  if (!code) {
+    message.textContent = "Entre un code promo.";
+    return;
+  }
+
+  try {
+    const promo = await polFindPromo(code);
+    const error = polPromoError(promo);
+
+    if (error) {
+      polAppliedPromo = null;
+      message.textContent = error;
+      renderCart();
+      return;
+    }
+
+    polAppliedPromo = promo;
+
+    message.textContent =
+      "Code appliqué avec succès ! " +
+      (promo.discountPercent
+        ? "-" + promo.discountPercent + "%"
+        : "") +
+      (promo.freeShipping ? " + Livraison gratuite" : "");
+
+    renderCart();
+
+  } catch (error) {
+    console.error(error);
+    message.textContent = "Erreur lors de la vérification du code.";
+  }
+}
+
+function polRemovePromo() {
+  polAppliedPromo = null;
+  renderCart();
+}
+
+/* ---------- AFFICHAGE DU PANIER ---------- */
+
+renderCart = function () {
+  const container = $("cart-items");
+  if (!container) return;
+
+  if (!cart.length) {
+    polAppliedPromo = null;
+
+    container.innerHTML = "<p>Ton panier est vide.</p>";
+    $("cart-total").innerHTML = "";
+    $("checkout-area").innerHTML = "";
+    return;
+  }
+
+  container.innerHTML = cart.map(item => `
+    <div class="cart-line">
+      <div>
+        <strong>${escapeHTML(item.name)}</strong><br>
+        <small>
+          ${escapeHTML(item.color)}
+          · Taille ${escapeHTML(item.size)}
+          · Qté ${Number(item.quantity)}
+        </small><br>
+        <strong>${money(item.price * item.quantity)}</strong>
+      </div>
+
+      <button class="small-btn" data-remove="${escapeHTML(item.key)}">
+        Retirer
+      </button>
+    </div>
+  `).join("");
+
+  container.querySelectorAll("[data-remove]").forEach(button => {
+    button.addEventListener("click", () => {
+      cart = cart.filter(item => item.key !== button.dataset.remove);
+      saveCart();
+    });
+  });
+
+  const subtotal = Number(cartSubtotal().toFixed(2));
+  const rate = polDiscountRate();
+  const discount = Number((subtotal * rate).toFixed(2));
+  const discountedSubtotal = getDiscountedSubtotal();
+  const shipping = shippingCost();
+  const total = cartTotal();
+
+  $("cart-total").innerHTML = `
+    <p>Sous-total : <strong>${money(subtotal)}</strong></p>
+
+    ${discount > 0 ? `
+      <p style="color:#16834a">
+        Réduction (${Math.round(rate * 100)} %) :
+        <strong>−${money(discount)}</strong>
+      </p>
+    ` : ""}
+
+    ${polAppliedPromo ? `
+      <p style="color:#16834a">
+        Code utilisé : <strong>${escapeHTML(polAppliedPromo.code)}</strong>
+      </p>
+      <button class="small-btn" id="pol-remove-promo">
+        Retirer le code
+      </button>
+    ` : ""}
+
+    <p>
+      Livraison :
+      <strong>${shipping === 0 ? "GRATUITE" : money(shipping)}</strong>
+    </p>
+
+    <p>
+      Sous-total après réduction :
+      <strong>${money(discountedSubtotal)}</strong>
+    </p>
+
+    <h3>TOTAL : ${money(total)}</h3>
+  `;
+
+  $("pol-remove-promo")?.addEventListener("click", polRemovePromo);
+
+  $("checkout-area").innerHTML = `
+    <div class="notice">
+      La commande reste en attente jusqu'à vérification réelle du paiement.
+    </div>
+
+    <section class="account-section">
+      <h3>🎁 Code promo</h3>
+
+      <input
+        id="pol-promo-input"
+        class="form-field"
+        placeholder="Entre ton code promo"
+        maxlength="40"
+      >
+
+      <button class="primary-btn" id="pol-apply-promo">
+        APPLIQUER LE CODE
+      </button>
+
+      <p id="pol-promo-message" role="status">
+        ${polAppliedPromo
+          ? "Code " + escapeHTML(polAppliedPromo.code) + " appliqué."
+          : ""}
+      </p>
+    </section>
+
+    <label class="form-label">Adresse de livraison</label>
+
+    <textarea
+      id="delivery-address"
+      class="form-field"
+      placeholder="Nom, rue, code postal, ville, pays"
+    ></textarea>
+
+    <label class="form-label">Téléphone (facultatif)</label>
+    <input id="delivery-phone" class="form-field">
+
+    <a
+      class="primary-btn"
+      style="display:block;text-align:center;text-decoration:none"
+      href="${PAYPAL_BASE}/${total.toFixed(2)}"
+      target="_blank"
+      rel="noopener"
+    >
+      PAYER ${money(total)} AVEC PAYPAL
+    </a>
+
+    <button class="primary-btn" id="place-order">
+      ENREGISTRER MA COMMANDE
+    </button>
+  `;
+
+  $("pol-apply-promo").addEventListener("click", polApplyPromo);
+
+  $("pol-promo-input").addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      polApplyPromo();
+    }
+  });
+
+  $("place-order").addEventListener("click", placeOrder);
+};
+
+/* ---------- ENREGISTRER UNE COMMANDE ---------- */
+
+placeOrder = async function () {
+  if (!currentUser) {
+    alert("Connecte-toi avant de commander.");
+    openAccount();
+    return;
+  }
+
+  if (!cart.length) {
+    return alert("Ton panier est vide.");
+  }
+
+  const address = $("delivery-address").value.trim();
+  const phone = $("delivery-phone").value.trim();
+
+  if (!address) {
+    return alert("Indique ton adresse de livraison.");
+  }
+
+  let promo = null;
+
+  try {
+    // Vérification finale du code avant la commande.
+    if (polAppliedPromo) {
+      promo = await polFindPromo(polAppliedPromo.code);
+
+      const error = polPromoError(promo);
+
+      if (error) {
+        polAppliedPromo = null;
+        renderCart();
+        return alert(error);
+      }
+    }
+
+    const subtotal = Number(cartSubtotal().toFixed(2));
+
+    const seasonalRate = getSeasonalDiscount();
+    const promoRate = promo
+      ? Number(promo.discountPercent || 0) / 100
+      : 0;
+
+    const discountRate = Math.max(seasonalRate, promoRate);
+
+    const discount = Number(
+      (subtotal * discountRate).toFixed(2)
+    );
+
+    const freeShipping =
+      Boolean(seasonalCurrentEvent) ||
+      Boolean(promo?.freeShipping) ||
+      subtotal >= FREE_SHIPPING_FROM;
+
+    const shipping = cart.length && !freeShipping
+      ? SHIPPING_PRICE
+      : 0;
+
+    const total = Number(
+      (subtotal - discount + shipping).toFixed(2)
+    );
+
+    const order = {
+      userId: currentUser.uid,
+      customerName: currentUser.displayName || currentUser.email,
+      customerEmail: currentUser.email,
+      address,
+      phone,
+
+      items: cart.map(item => ({ ...item })),
+
+      subtotal,
+      discount,
+      discountRate,
+      seasonalEvent: seasonalCurrentEvent || "",
+
+      promoCode: promo?.code || "",
+      promoCodeId: promo?.id || "",
+
+      shipping,
+      total,
+
+      paymentMethod: "PayPal",
+      paymentVerified: false,
+      status: "En attente de vérification du paiement",
+
+      carrier: "",
+      trackingNumber: "",
+      trackingStatus: "",
+      trackingLocation: "",
+      estimatedDelivery: "",
+
+      createdAt: serverTimestamp()
+    };
+
+    // Enregistrement réel de la commande.
+    const result = await addDoc(
+      collection(db, "orders"),
+      order
+    );
+
+    // Le compteur augmente UNIQUEMENT après addDoc réussi.
+    if (promo) {
+      const newUsageCount = Number(promo.usageCount || 0) + 1;
+
+      await updateDoc(doc(db, "promoCodes", promo.id), {
+        usageCount: newUsageCount
+      });
+    }
+
+    cart = [];
+    polAppliedPromo = null;
+
+    saveCart();
+    closeOverlay("cart-overlay");
+
+    alert(
+      "Commande enregistrée : " + result.id +
+      "\nTotal : " + money(total) +
+      "\nLe paiement reste à vérifier manuellement."
+    );
+
+    openAccount();
+
+  } catch (error) {
+    console.error("Erreur commande :", error);
+    alert("Erreur lors de l'enregistrement : " + error.message);
+  }
+};
+
+/* =====================================================
+   ADMIN — GESTION DES CODES PROMO
+===================================================== */
+
+async function polRenderPromoAdmin() {
+  if (!isAdmin()) return;
+
+  const area = $("admin-content");
+  if (!area) return;
+
+  const old = $("pol-promo-admin");
+  if (old) old.remove();
+
+  const section = document.createElement("section");
+  section.id = "pol-promo-admin";
+  section.className = "account-section";
+
+  section.innerHTML = `
+    <h2>🎁 Gestion des codes promo</h2>
+
+    <h3>Créer un nouveau code</h3>
+
+    <label class="form-label">Nom du code</label>
+    <input
+      id="pol-new-code"
+      class="form-field"
+      placeholder="Ex : BIENVENUE10"
+      maxlength="40"
+    >
+
+    <label class="form-label">Réduction</label>
+    <select id="pol-new-discount" class="form-field">
+      <option value="0">Aucune réduction</option>
+      ${[10,20,30,40,50,60,70,80,90].map(n =>
+        `<option value="${n}">-${n}%</option>`
+      ).join("")}
+    </select>
+
+    <label class="form-label">Livraison gratuite</label>
+    <select id="pol-new-shipping" class="form-field">
+      <option value="false">Non</option>
+      <option value="true">Oui</option>
+    </select>
+
+    <label class="form-label">Nombre maximum d'utilisations</label>
+    <input
+      id="pol-new-limit"
+      class="form-field"
+      type="number"
+      min="0"
+      value="100"
+    >
+
+    <small>Mettre 0 pour un nombre illimité.</small>
+
+    <label class="form-label">Date d'expiration (facultative)</label>
+    <input
+      id="pol-new-expiration"
+      class="form-field"
+      type="date"
+    >
+
+    <button class="primary-btn" id="pol-create-code">
+      ENREGISTRER LE CODE
+    </button>
+
+    <hr>
+
+    <h3>Mes codes promo</h3>
+    <div id="pol-promo-list">Chargement...</div>
+  `;
+
+  area.appendChild(section);
+
+  $("pol-create-code").addEventListener("click", polCreatePromo);
+
+  await polLoadPromoList();
+}
+
+/* ---------- CRÉER UN CODE ---------- */
+
+async function polCreatePromo() {
+  if (!isAdmin()) return alert("Accès refusé.");
+
+  const code = $("pol-new-code").value.trim().toUpperCase();
+  const discountPercent = Number($("pol-new-discount").value);
+  const freeShipping = $("pol-new-shipping").value === "true";
+  const maxUses = Number($("pol-new-limit").value);
+  const expiresAt = $("pol-new-expiration").value;
+
+  if (!code) {
+    return alert("Entre un nom de code promo.");
+  }
+
+  if (!/^[A-Z0-9_-]+$/.test(code)) {
+    return alert("Utilise uniquement des lettres, chiffres, - ou _.");
+  }
+
+  if (
+    ![0,10,20,30,40,50,60,70,80,90].includes(discountPercent)
+  ) {
+    return alert("Pourcentage invalide.");
+  }
+
+  if (!Number.isInteger(maxUses) || maxUses < 0) {
+    return alert("Nombre maximum invalide.");
+  }
+
+  try {
+    const existing = await polFindPromo(code);
+
+    if (existing) {
+      return alert("Ce code existe déjà.");
+    }
+
+    await addDoc(collection(db, "promoCodes"), {
+      code,
+      discountPercent,
+      freeShipping,
+      maxUses,
+      usageCount: 0,
+      expiresAt,
+      active: true,
+      createdAt: serverTimestamp()
+    });
+
+    alert("Code promo créé avec succès !");
+
+    $("pol-new-code").value = "";
+    $("pol-new-expiration").value = "";
+
+    await polLoadPromoList();
+
+  } catch (error) {
+    console.error(error);
+    alert("Erreur : " + error.message);
+  }
+}
+
+/* ---------- AFFICHER LES CODES ---------- */
+
+async function polLoadPromoList() {
+  if (!isAdmin()) return;
+
+  const target = $("pol-promo-list");
+  if (!target) return;
+
+  target.innerHTML = "Chargement...";
+
+  try {
+    const snap = await getDocs(collection(db, "promoCodes"));
+
+    if (snap.empty) {
+      target.innerHTML = "<p>Aucun code promo créé.</p>";
+      return;
+    }
+
+    const promos = snap.docs
+      .map(d => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => a.code.localeCompare(b.code));
+
+    target.innerHTML = promos.map(promo => `
+      <article class="admin-order" style="display:block;margin:12px 0">
+
+        <h3>${escapeHTML(promo.code)}</h3>
+
+        <p>Réduction :
+          <strong>${Number(promo.discountPercent || 0)}%</strong>
+        </p>
+
+        <p>Livraison gratuite :
+          <strong>${promo.freeShipping ? "Oui" : "Non"}</strong>
+        </p>
+
+        <p>Utilisations :
+          <strong>
+            ${Number(promo.usageCount || 0)}
+            /
+            ${Number(promo.maxUses || 0) === 0
+              ? "Illimité"
+              : Number(promo.maxUses)}
+          </strong>
+        </p>
+
+        <p>Expiration :
+          ${escapeHTML(promo.expiresAt || "Aucune")}
+        </p>
+
+        <p>Statut :
+          <strong>${promo.active ? "Actif" : "Inactif"}</strong>
+        </p>
+
+        <button
+          class="primary-btn"
+          data-promo-edit="${escapeHTML(promo.id)}"
+        >
+          MODIFIER
+        </button>
+
+        <button
+          class="primary-btn"
+          data-promo-toggle="${escapeHTML(promo.id)}"
+        >
+          ${promo.active ? "DÉSACTIVER" : "ACTIVER"}
+        </button>
+
+        <button
+          class="primary-btn"
+          style="background:#c62828;color:white"
+          data-promo-delete="${escapeHTML(promo.id)}"
+        >
+          SUPPRIMER
+        </button>
+
+      </article>
+    `).join("");
+
+    target.querySelectorAll("[data-promo-toggle]").forEach(button => {
+      button.addEventListener("click", async () => {
+        if (!isAdmin()) return;
+
+        const promo = promos.find(p => p.id === button.dataset.promoToggle);
+        if (!promo) return;
+
+        try {
+          await updateDoc(doc(db, "promoCodes", promo.id), {
+            active: !promo.active
+          });
+
+          await polLoadPromoList();
+
+        } catch (error) {
+          alert(error.message);
+        }
+      });
+    });
+
+    target.querySelectorAll("[data-promo-delete]").forEach(button => {
+      button.addEventListener("click", async () => {
+        if (!isAdmin()) return;
+
+        const id = button.dataset.promoDelete;
+
+        if (!confirm("Supprimer définitivement ce code promo ?")) return;
+
+        try {
+          await deleteDoc(doc(db, "promoCodes", id));
+          await polLoadPromoList();
+
+        } catch (error) {
+          alert(error.message);
+        }
+      });
+    });
+
+    target.querySelectorAll("[data-promo-edit]").forEach(button => {
+      button.addEventListener("click", async () => {
+        if (!isAdmin()) return;
+
+        const promo = promos.find(p => p.id === button.dataset.promoEdit);
+        if (!promo) return;
+
+        const discount = prompt(
+          "Pourcentage de réduction (0, 10, 20 ... 90)",
+          String(promo.discountPercent || 0)
+        );
+
+        if (discount === null) return;
+
+        const free = confirm(
+          "Activer la livraison gratuite ?"
+        );
+
+        const limit = prompt(
+          "Nombre maximum d'utilisations (0 = illimité)",
+          String(promo.maxUses || 0)
+        );
+
+        if (limit === null) return;
+
+        const expiration = prompt(
+          "Date d'expiration (AAAA-MM-JJ, vide = aucune)",
+          promo.expiresAt || ""
+        );
+
+        if (expiration === null) return;
+
+        const rate = Number(discount);
+        const max = Number(limit);
+
+        if (
+          ![0,10,20,30,40,50,60,70,80,90].includes(rate) ||
+          !Number.isInteger(max) ||
+          max < 0
+        ) {
+          return alert("Valeurs invalides.");
+        }
+
+        try {
+          await updateDoc(doc(db, "promoCodes", promo.id), {
+            discountPercent: rate,
+            freeShipping: free,
+            maxUses: max,
+            expiresAt: expiration.trim()
+          });
+
+          alert("Code promo modifié !");
+          await polLoadPromoList();
+
+        } catch (error) {
+          alert(error.message);
+        }
+      });
+    });
+
+  } catch (error) {
+    console.error(error);
+    target.textContent = "Erreur : " + error.message;
+  }
+}
+
+/* ---------- AJOUT À L'ADMIN EXISTANT ---------- */
+
+// On conserve le panneau de commandes et le sélecteur saisonnier.
+const polPreviousAdminRender = renderAdmin;
+
+renderAdmin = async function () {
+  await polPreviousAdminRender();
+
+  if (isAdmin()) {
+    await polRenderPromoAdmin();
+  }
+};
+
+console.log("POL BUY : système de codes promo chargé.");
