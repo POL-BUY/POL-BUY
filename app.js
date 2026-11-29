@@ -108,7 +108,7 @@ const products = [
   {
     id: "nike-aroswft",
     brand: "Nike",
-    name: "AROSWFT — Pantalon de survêtement",
+    name: "AEROSWIFT — Pantalon de survêtement",
     price: 6.45,
     color: "Noir",
     images: [
