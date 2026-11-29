@@ -134,7 +134,7 @@ const products = [
     price: 9.56,
     color: "Noir",
     images: [
-      "https://fast-shop.app/_next/image?url=https%3A%2F%2Fi.ibb.co%2F5hzqCm5P%2F05c9d4879eb3.jpg&w=1920&q=75"
+      "https://tonrunning.com/cdn/shop/files/040CD79B-0962-4F80-A38A-823E1ADFDAEE_2048x2048.png?v=1789689593"
     ],
     sizes: ["XS","S","M","L","XL","XXL","XXXL"]
   },
@@ -171,7 +171,7 @@ const products = [
         color: "Noir",
         price: 7.13,
         images: [
-          "https://fast-shop.app/_next/image?url=https%3A%2F%2Fi.ibb.co%2F5hzqCm5P%2F05c9d4879eb3.jpg&w=1920&q=75",
+          "https://tonrunning.com/cdn/shop/files/040CD79B-0962-4F80-A38A-823E1ADFDAEE_2048x2048.png?v=1789689593",
           "https://tonrunning.com/cdn/shop/files/FCF8F5AA-A5D3-47B5-A420-4518C27DAE1E_2048x2048.png?v=1790045779",
           "https://tonrunning.com/cdn/shop/files/38214FDF-2C59-4BBE-A3CE-3884740D0C8E_2048x2048.png?v=1790045779"
         ]
@@ -180,7 +180,7 @@ const products = [
         color: "Noir et menthe / bleu",
         price: 12.00,
         images: [
-          "https://fast-shop.app/_next/image?url=https%3A%2F%2Fi.ibb.co%2F5hzqCm5P%2F05c9d4879eb3.jpg&w=1920&q=75",
+          "https://tonrunning.com/cdn/shop/files/040CD79B-0962-4F80-A38A-823E1ADFDAEE_2048x2048.png?v=1789689593",
           "https://tonrunning.com/cdn/shop/files/CF4771F7-120D-4173-A1CD-130BB07D3885_2048x2048.png?v=1790045807",
           "https://tonrunning.com/cdn/shop/files/593A4D9B-254F-4F7F-B050-DA47238642BA_2048x2048.png?v=1790045808"
         ]
