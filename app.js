@@ -236,7 +236,7 @@ const products = [
     variants: [
       {
         color: "Noir",
-        price: 14.45,
+        price: 8.45,
         images: [
           "https://maillotland.com/cdn/shop/files/WhatsApp_Image_2026-08-29_at_21.54.05.jpg?v=1788034462"
         ]
