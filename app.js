@@ -243,21 +243,21 @@ const products = [
       },
       {
         color: "Rose",
-        price: 14.45,
+        price: 8.45,
         images: [
           "https://maillotland.com/cdn/shop/files/IMG-5587.jpg?v=1789297833"
         ]
       },
       {
         color: "Beige",
-        price: 14.45,
+        price: 8.45,
         images: [
           "https://maillotland.com/cdn/shop/files/Veste_Br_sil_Beige.jpg?v=1788034586"
         ]
       },
       {
         color: "Vert",
-        price: 14.45,
+        price: 8.45,
         images: [
           "https://maillotland.com/cdn/shop/files/5D7DC9F8-EAEE-41ED-B5F2-ACF023339549.jpg?v=1788030700"
         ]
