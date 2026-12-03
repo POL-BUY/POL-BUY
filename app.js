@@ -626,13 +626,14 @@ const products = [
   brand: "Under Armour",
   name: "UA Storm ColdGear Infrared Shield 2.0",
   variants: [
-    {
-      color: "Noir",
-      price: 17.99,
-      images: [
-        "https://m.media-amazon.com/images/I/51XfYjekF0L._AC_SX569_.jpg"
-      ]
-    },
+{
+  color: "Noir",
+  price: 17.99,
+  images: [
+    "https://m.media-amazon.com/images/I/510B9y7UpfL._AC_SX569_.jpg",
+    "https://m.media-amazon.com/images/I/51XfYjekF0L._AC_SX569_.jpg"
+  ]
+},
     {
       color: "Gris",
       price: 17.99,
