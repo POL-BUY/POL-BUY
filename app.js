@@ -620,18 +620,30 @@ const products = [
     ],
     sizes: ["S","M","L","XL"]
   },
-  {
-    id: "ua-storm",
-    brand: "Under Armour",
-    name: "UA Storm ColdGear Infrared Shield 2.0",
-    price: 17.99,
-    color: "Noir",
-    images: [
-      "https://underarmour.scene7.com/is/image/Underarmour/V5-1371587-002_FC?rp=standard-0pad%7Cpdp&qlt=85&bgc=f0f0f0&wid=800&hei=1000&op_usm=1.75%2C0.3%2C2%2C0",
-      "https://underarmour.scene7.com/is/image/Underarmour/V5-1371587-002_BC?rp=standard-0pad%7Cpdp&qlt=85&bgc=f0f0f0&wid=800&hei=1000&op_usm=1.75%2C0.3%2C2%2C0"
-    ],
-    sizes: ["XS","S","M","L","XL","XXL","XXXL"]
-  }
+  
+{
+  id: "ua-storm",
+  brand: "Under Armour",
+  name: "UA Storm ColdGear Infrared Shield 2.0",
+  variants: [
+    {
+      color: "Noir",
+      price: 17.99,
+      images: [
+        "https://m.media-amazon.com/images/I/51XfYjekF0L._AC_SX569_.jpg"
+      ]
+    },
+    {
+      color: "Gris",
+      price: 17.99,
+      images: [
+        "https://m.media-amazon.com/images/I/515qpZJbN-L._AC_SX569_.jpg",
+        "https://m.media-amazon.com/images/I/51-XMsGQYyL._AC_SX569_.jpg"
+      ]
+    }
+  ],
+  sizes: ["XS","S","M","L","XL","XXL","XXXL"]
+}
 ];
 
 
