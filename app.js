@@ -140,56 +140,6 @@ const products = [
     sizes: ["XS","S","M","L","XL","XXL","XXXL"]
   },
   {
-    id: "nike-zip",
-    brand: "Nike",
-    name: "Haut zip Nike Running Division",
-    variants: [
-      {
-        color: "Noir",
-        price: 4.00,
-        images: [
-          "https://tonrunning.com/cdn/shop/files/FCF8F5AA-A5D3-47B5-A420-4518C27DAE1E_2048x2048.png?v=1790045779",
-          "https://tonrunning.com/cdn/shop/files/38214FDF-2C59-4BBE-A3CE-3884740D0C8E_2048x2048.png?v=1790045779"
-        ]
-      },
-      {
-        color: "Vert menthe / bleu",
-        price: 6.42,
-        images: [
-          "https://tonrunning.com/cdn/shop/files/CF4771F7-120D-4173-A1CD-130BB07D3885_2048x2048.png?v=1790045807",
-          "https://tonrunning.com/cdn/shop/files/593A4D9B-254F-4F7F-B050-DA47238642BA_2048x2048.png?v=1790045808"
-        ]
-      }
-    ],
-    sizes: ["XS","S","M","L","XL","XXL","XXXL"]
-  },
-  {
-    id: "nike-ensemble-division",
-    brand: "Nike",
-    name: "Ensemble Nike Division",
-    variants: [
-      {
-        color: "Noir",
-        price: 7.13,
-        images: [
-          "https://tonrunning.com/cdn/shop/files/040CD79B-0962-4F80-A38A-823E1ADFDAEE_2048x2048.png?v=1789689593",
-          "https://tonrunning.com/cdn/shop/files/FCF8F5AA-A5D3-47B5-A420-4518C27DAE1E_2048x2048.png?v=1790045779",
-          "https://tonrunning.com/cdn/shop/files/38214FDF-2C59-4BBE-A3CE-3884740D0C8E_2048x2048.png?v=1790045779"
-        ]
-      },
-      {
-        color: "Noir et menthe / bleu",
-        price: 12.00,
-        images: [
-          "https://tonrunning.com/cdn/shop/files/040CD79B-0962-4F80-A38A-823E1ADFDAEE_2048x2048.png?v=1789689593",
-          "https://tonrunning.com/cdn/shop/files/CF4771F7-120D-4173-A1CD-130BB07D3885_2048x2048.png?v=1790045807",
-          "https://tonrunning.com/cdn/shop/files/593A4D9B-254F-4F7F-B050-DA47238642BA_2048x2048.png?v=1790045808"
-        ]
-      }
-    ],
-    sizes: ["XS","S","M","L","XL","XXL","XXXL"]
-  },
-  {
     id: "nike-phenom",
     brand: "Nike",
     name: "Pantalon Nike Phenom Elite Tokyo",
@@ -202,31 +152,13 @@ const products = [
     sizes: ["XS","S","M","L","XL","XXL","XXXL"]
   },
   {
-    id: "nike-ete",
+    id: "nike-phenom-elite",
     brand: "Nike",
-    name: "Ensemble Nike Running été — Short et T-shirt",
-    variants: [
-      {
-        color: "Bleu",
-        price: 2.56,
-        images: [
-          "https://dropcityparis.com/cdn/shop/files/photopageproduitnikeetebleu.png?v=1782133267"
-        ]
-      },
-      {
-        color: "Rose",
-        price: 2.56,
-        images: [
-          "https://dropcityparis.com/cdn/shop/files/photo_page_produit_nike_ete_rose.png?v=1782133321"
-        ]
-      },
-      {
-        color: "Noir",
-        price: 2.56,
-        images: [
-          "https://dropcityparis.com/cdn/shop/files/photo_page_produit_nike_ete_noir.png?v=1782133367"
-        ]
-      }
+    name: "Nike Phenom Elite",
+    price: 4.76,
+    color: "Noir",
+    images: [
+      "https://streetmouv.com/cdn/shop/files/phenom.jpg?v=1787811326&width=550"
     ],
     sizes: ["XS","S","M","L","XL","XXL","XXXL"]
   },
@@ -267,6 +199,210 @@ const products = [
       }
     ],
     sizes: ["XS","S","M","L","XL","XXL","XXXL"]
+  },
+
+  // ==================== NIKE TECH FLEECE - HAUT ====================
+  {
+    id: "nike-tech-haut",
+    brand: "Nike",
+    name: "Haut Nike Tech Fleece",
+    variants: [
+      {
+        color: "Gris",
+        price: 4.59,
+        images: [
+          "https://asset.snipes.com/images/f_auto,q_80,d_fallback-sni.png/b_rgb:f8f8f8,c_pad,w_680,h_680/if_md:!is_ai_generated!_eq_!true!/l_ai_icon/fl_layer_apply,g_south_east,w_24,x_24,y_24/if_end/dpr_1.0/02375329_1/nike-tech-fleece-windrunner-gris-47019-1"
+        ]
+      },
+      {
+        color: "Orange",
+        price: 4.59,
+        images: [
+          "https://m.media-amazon.com/images/I/61-TMVFar3L._AC_SX466_.jpg",
+          "https://m.media-amazon.com/images/I/61MqS39aVsL._AC_SX466_.jpg"
+        ]
+      },
+      {
+        color: "Bleu PSG",
+        price: 4.59,
+        images: [
+          "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/e85a6559-8860-4ecd-b36b-2feb2867a0a5/PSG+M+NK+TCH+FLC+FZ+WR+HOODIE.png",
+          "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/e0049d68-4f6e-4a6e-b91e-dae994433f78/PSG+M+NK+TCH+FLC+FZ+WR+HOODIE.png"
+        ]
+      }
+    ],
+    sizes: ["XS","S","M","L","XL","XXL","XXXL"]
+  },
+
+  // ==================== NIKE RUNNING DIVISION - HAUT ZIP ====================
+  {
+    id: "nike-zip",
+    brand: "Nike",
+    name: "Haut zip Nike Running Division",
+    variants: [
+      {
+        color: "Noir",
+        price: 4.00,
+        images: [
+          "https://tonrunning.com/cdn/shop/files/FCF8F5AA-A5D3-47B5-A420-4518C27DAE1E_2048x2048.png?v=1790045779",
+          "https://tonrunning.com/cdn/shop/files/38214FDF-2C59-4BBE-A3CE-3884740D0C8E_2048x2048.png?v=1790045779"
+        ]
+      },
+      {
+        color: "Vert menthe / bleu",
+        price: 6.42,
+        images: [
+          "https://tonrunning.com/cdn/shop/files/CF4771F7-120D-4173-A1CD-130BB07D3885_2048x2048.png?v=1790045807",
+          "https://tonrunning.com/cdn/shop/files/593A4D9B-254F-4F7F-B050-DA47238642BA_2048x2048.png?v=1790045808"
+        ]
+      }
+    ],
+    sizes: ["XS","S","M","L","XL","XXL","XXXL"]
+  },
+
+  // ==================== ENSEMBLE NIKE DIVISION ====================
+  {
+    id: "nike-ensemble-division",
+    brand: "Nike",
+    name: "Ensemble Nike Division",
+    variants: [
+      {
+        color: "Noir",
+        price: 7.13,
+        images: [
+          "https://tonrunning.com/cdn/shop/files/040CD79B-0962-4F80-A38A-823E1ADFDAEE_2048x2048.png?v=1789689593",
+          "https://tonrunning.com/cdn/shop/files/FCF8F5AA-A5D3-47B5-A420-4518C27DAE1E_2048x2048.png?v=1790045779",
+          "https://tonrunning.com/cdn/shop/files/38214FDF-2C59-4BBE-A3CE-3884740D0C8E_2048x2048.png?v=1790045779"
+        ]
+      },
+      {
+        color: "Noir et menthe / bleu",
+        price: 12.00,
+        images: [
+          "https://tonrunning.com/cdn/shop/files/040CD79B-0962-4F80-A38A-823E1ADFDAEE_2048x2048.png?v=1789689593",
+          "https://tonrunning.com/cdn/shop/files/CF4771F7-120D-4173-A1CD-130BB07D3885_2048x2048.png?v=1790045807",
+          "https://tonrunning.com/cdn/shop/files/593A4D9B-254F-4F7F-B050-DA47238642BA_2048x2048.png?v=1790045808"
+        ]
+      }
+    ],
+    sizes: ["XS","S","M","L","XL","XXL","XXXL"]
+  },
+
+  // ==================== ENSEMBLE NIKE TECH FLEECE ====================
+  {
+    id: "nike-tech-ensemble",
+    brand: "Nike",
+    name: "Ensemble Nike Tech Fleece",
+    variants: [
+      {
+        color: "Gris",
+        price: 9.54,
+        images: [
+          "https://asset.snipes.com/images/f_auto,q_80,d_fallback-sni.png/b_rgb:f8f8f8,c_pad,w_680,h_680/if_md:!is_ai_generated!_eq_!true!/l_ai_icon/fl_layer_apply,g_south_east,w_24,x_24,y_24/if_end/dpr_1.0/02375346_1/nike-tech-fleece-jogger-gris-44379-1",
+          "https://asset.snipes.com/images/f_auto,q_80,d_fallback-sni.png/b_rgb:f8f8f8,c_pad,w_680,h_680/if_md:!is_ai_generated!_eq_!true!/l_ai_icon/fl_layer_apply,g_south_east,w_24,x_24,y_24/if_end/dpr_1.0/02375346_2/nike-tech-fleece-jogger-gris-44379-2",
+          "https://asset.snipes.com/images/f_auto,q_80,d_fallback-sni.png/b_rgb:f8f8f8,c_pad,w_680,h_680/if_md:!is_ai_generated!_eq_!true!/l_ai_icon/fl_layer_apply,g_south_east,w_24,x_24,y_24/if_end/dpr_1.0/02375346_4/nike-tech-fleece-jogger-gris-44379-4",
+          "https://asset.snipes.com/images/f_auto,q_80,d_fallback-sni.png/b_rgb:f8f8f8,c_pad,w_680,h_680/if_md:!is_ai_generated!_eq_!true!/l_ai_icon/fl_layer_apply,g_south_east,w_24,x_24,y_24/if_end/dpr_1.0/02375329_1/nike-tech-fleece-windrunner-gris-47019-1",
+          "https://asset.snipes.com/images/f_auto,q_80,d_fallback-sni.png/b_rgb:f8f8f8,c_pad,w_680,h_680/if_md:!is_ai_generated!_eq_!true!/l_ai_icon/fl_layer_apply,g_south_east,w_24,x_24,y_24/if_end/dpr_1.0/02375346_7/nike-tech-fleece-jogger-gris-44379-7"
+        ]
+      },
+      {
+        color: "Noir",
+        price: 9.54,
+        images: [
+          "https://i8.amplience.net/i/jpl/jd_719968_b?$prod404frFR$&qlt=default&fmt=auto&w=720&h=919",
+          "https://i8.amplience.net/i/jpl/jd_719968_f?$prod404frFR$&qlt=default&fmt=auto&w=720&h=919"
+        ]
+      },
+      {
+        color: "Bleu",
+        price: 9.54,
+        images: [
+          "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/8cb91373-5a37-43f4-ae39-f03ec17812bb/M+NK+TECH+FLC+PRO+CB+OH+PANT.png",
+          "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/fc8a5a33-6f57-4c38-893f-9f443a273518/M+NK+TECH+FLC+PRO+CB+OH+PANT.png",
+          "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/ba9722f6-e01b-43d4-9bc3-7a8ee1d81e96/M+NK+TECH+FLC+PRO+CB+OH+PANT.png"
+        ]
+      }
+    ],
+    sizes: ["XS","S","M","L","XL","XXL","XXXL"]
+  },
+
+  // ==================== ENSEMBLE NIKE RUNNING ETE ====================
+  {
+    id: "nike-ete",
+    brand: "Nike",
+    name: "Ensemble Nike Running été — Short et T-shirt",
+    variants: [
+      {
+        color: "Bleu",
+        price: 2.56,
+        images: [
+          "https://dropcityparis.com/cdn/shop/files/photopageproduitnikeetebleu.png?v=1782133267"
+        ]
+      },
+      {
+        color: "Rose",
+        price: 2.56,
+        images: [
+          "https://dropcityparis.com/cdn/shop/files/photo_page_produit_nike_ete_rose.png?v=1782133321"
+        ]
+      },
+      {
+        color: "Noir",
+        price: 2.56,
+        images: [
+          "https://dropcityparis.com/cdn/shop/files/photo_page_produit_nike_ete_noir.png?v=1782133367"
+        ]
+      }
+    ],
+    sizes: ["XS","S","M","L","XL","XXL","XXXL"]
+  },
+
+  // ==================== NIKE MIND 001 SLIDE ====================
+  {
+    id: "nike-mind-001-slide",
+    brand: "Nike",
+    name: "Nike Mind 001 Slide Black Chrome",
+    price: 7.93,
+    color: "Black Chrome",
+    images: [
+      "https://hypestore.fr/cdn/shop/files/Mind_001_-_Balck_Slide_10.png?v=1795080506&width=1280",
+      "https://hypestore.fr/cdn/shop/files/q-NK-HQ4307-001_2.jpg?v=1794842732&width=640",
+      "https://hypestore.fr/cdn/shop/files/q-NK-HQ4307-001_0.jpg?v=1794842731&width=640"
+    ],
+    sizes: [
+      "34","34.5","35","35.5","36","36.5","37","37.5",
+      "38","38.5","39","39.5","40","40.5","41","41.5",
+      "42","42.5","43","43.5","44","44.5","45"
+    ]
+  },
+
+  // ==================== NIKE PRO CAGOULE ====================
+  {
+    id: "nike-pro-cagoule",
+    brand: "Nike",
+    name: "Nike Pro Cagoule",
+    price: 2.54,
+    color: "Noir",
+    images: [
+      "https://i.ebayimg.com/images/g/r7MAAeSwsD9qJppR/s-l1600.webp",
+      "https://i.ebayimg.com/images/g/0wYAAeSwmFJqJpqW/s-l1600.webp"
+    ],
+    sizes: ["S/M","L/XL"]
+  },
+
+  // ==================== GANTS NIKE ====================
+  {
+    id: "nike-gants",
+    brand: "Nike",
+    name: "Gants Nike",
+    price: 2.54,
+    color: "Noir",
+    images: [
+      "https://images.snowleader.com/cdn-cgi/image/f=auto,fit=scale-down,q=85/https://images.snowleader.com/media/catalog/product/cache/1/image/0dc2d03fe217f8c83829496872af24a0/N/K/NKAC00026_01_202607140437.jpg",
+      "https://images.snowleader.com/cdn-cgi/image/f=auto,fit=scale-down,q=85/https://images.snowleader.com/media/catalog/product/cache/1/image/0dc2d03fe217f8c83829496872af24a0/N/K/NKAC00026_02_202607140437.jpg",
+      "https://images.snowleader.com/cdn-cgi/image/f=auto,fit=scale-down,q=85/https://images.snowleader.com/media/catalog/product/cache/1/image/0dc2d03fe217f8c83829496872af24a0/N/K/NKAC00026_03_202607140437.jpg"
+    ],
+    sizes: ["S","M","L","XL"]
   },
 
   // ==================== PUMA ====================
@@ -319,75 +455,6 @@ const products = [
       "https://moncler-cdn.thron.com/api/v1/content-delivery/shares/dpx6uv/contents/L29541A00039597Z8999_2/image/doudoune-sans-manches-a-capuche-ania-fille-noir-moncler-2.jpg?w=1800&q_auto=highest"
     ],
     sizes: ["XS","S","M","L","XL","XXL","XXXL"]
-  },
-
-  // ==================== NIKE TECH FLEECE ====================
-  {
-    id: "nike-tech-ensemble",
-    brand: "Nike",
-    name: "Ensemble Nike Tech Fleece",
-    variants: [
-      {
-        color: "Gris",
-        price: 9.54,
-        images: [
-          "https://asset.snipes.com/images/f_auto,q_80,d_fallback-sni.png/b_rgb:f8f8f8,c_pad,w_680,h_680/if_md:!is_ai_generated!_eq_!true!/l_ai_icon/fl_layer_apply,g_south_east,w_24,x_24,y_24/if_end/dpr_1.0/02375346_1/nike-tech-fleece-jogger-gris-44379-1",
-          "https://asset.snipes.com/images/f_auto,q_80,d_fallback-sni.png/b_rgb:f8f8f8,c_pad,w_680,h_680/if_md:!is_ai_generated!_eq_!true!/l_ai_icon/fl_layer_apply,g_south_east,w_24,x_24,y_24/if_end/dpr_1.0/02375346_2/nike-tech-fleece-jogger-gris-44379-2",
-          "https://asset.snipes.com/images/f_auto,q_80,d_fallback-sni.png/b_rgb:f8f8f8,c_pad,w_680,h_680/if_md:!is_ai_generated!_eq_!true!/l_ai_icon/fl_layer_apply,g_south_east,w_24,x_24,y_24/if_end/dpr_1.0/02375346_4/nike-tech-fleece-jogger-gris-44379-4",
-          "https://asset.snipes.com/images/f_auto,q_80,d_fallback-sni.png/b_rgb:f8f8f8,c_pad,w_680,h_680/if_md:!is_ai_generated!_eq_!true!/l_ai_icon/fl_layer_apply,g_south_east,w_24,x_24,y_24/if_end/dpr_1.0/02375329_1/nike-tech-fleece-windrunner-gris-47019-1",
-          "https://asset.snipes.com/images/f_auto,q_80,d_fallback-sni.png/b_rgb:f8f8f8,c_pad,w_680,h_680/if_md:!is_ai_generated!_eq_!true!/l_ai_icon/fl_layer_apply,g_south_east,w_24,x_24,y_24/if_end/dpr_1.0/02375346_7/nike-tech-fleece-jogger-gris-44379-7"
-        ]
-      },
-      {
-        color: "Noir",
-        price: 9.54,
-        images: [
-          "https://i8.amplience.net/i/jpl/jd_719968_b?$prod404frFR$&qlt=default&fmt=auto&w=720&h=919",
-          "https://i8.amplience.net/i/jpl/jd_719968_f?$prod404frFR$&qlt=default&fmt=auto&w=720&h=919"
-        ]
-      },
-      {
-        color: "Bleu",
-        price: 9.54,
-        images: [
-          "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/8cb91373-5a37-43f4-ae39-f03ec17812bb/M+NK+TECH+FLC+PRO+CB+OH+PANT.png",
-          "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/fc8a5a33-6f57-4c38-893f-9f443a273518/M+NK+TECH+FLC+PRO+CB+OH+PANT.png",
-          "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/ba9722f6-e01b-43d4-9bc3-7a8ee1d81e96/M+NK+TECH+FLC+PRO+CB+OH+PANT.png"
-        ]
-      }
-    ],
-    sizes: ["XS", "S", "M", "L", "XL", "XXL", "XXXL"]
-  },
-  {
-    id: "nike-tech-haut",
-    brand: "Nike",
-    name: "Haut Nike Tech Fleece",
-    variants: [
-      {
-        color: "Gris",
-        price: 4.59,
-        images: [
-          "https://asset.snipes.com/images/f_auto,q_80,d_fallback-sni.png/b_rgb:f8f8f8,c_pad,w_680,h_680/if_md:!is_ai_generated!_eq_!true!/l_ai_icon/fl_layer_apply,g_south_east,w_24,x_24,y_24/if_end/dpr_1.0/02375329_1/nike-tech-fleece-windrunner-gris-47019-1"
-        ]
-      },
-      {
-        color: "Orange",
-        price: 4.59,
-        images: [
-          "https://m.media-amazon.com/images/I/61-TMVFar3L._AC_SX466_.jpg",
-          "https://m.media-amazon.com/images/I/61MqS39aVsL._AC_SX466_.jpg"
-        ]
-      },
-      {
-        color: "Bleu PSG",
-        price: 4.59,
-        images: [
-          "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/e85a6559-8860-4ecd-b36b-2feb2867a0a5/PSG+M+NK+TCH+FLC+FZ+WR+HOODIE.png",
-          "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-4f6e-4a6e-b91e-dae994433f78/PSG+M+NK+TCH+FLC+FZ+WR+HOODIE.png"
-        ]
-      }
-    ],
-    sizes: ["XS", "S", "M", "L", "XL", "XXL", "XXXL"]
   },
 
   // ==================== C.P. COMPANY ====================
@@ -469,6 +536,31 @@ const products = [
       }
     ],
     sizes: ["XS","S","M","L","XL","XXL","XXXL"]
+  },
+  {
+    id: "stone-island-bonnet",
+    brand: "Stone Island",
+    name: "Bonnet Stone Island",
+    price: 1.24,
+    color: "Noir",
+    images: [
+      "https://i.ebayimg.com/images/g/cxMAAeSwR8xrDCGt/s-l1600.webp"
+    ],
+    sizes: ["Taille unique"]
+  },
+  {
+    id: "louis-vuitton-bonnet",
+    brand: "Louis Vuitton",
+    name: "Bonnet Louis Vuitton",
+    price: 4.83,
+    color: "Gris",
+    images: [
+      "https://i.ebayimg.com/images/g/B6sAAeSwm7trCJ3V/s-l1600.webp",
+      "https://i.ebayimg.com/images/g/2ZEAAeSwHC1rCJg5/s-l1600.webp",
+      "https://i.ebayimg.com/images/g/AXsAAeSwy6ZrCJgp/s-l1600.webp",
+      "https://i.ebayimg.com/images/g/CUMAAeSw6eRrCJgp/s-l1600.webp"
+    ],
+    sizes: ["Taille unique"]
   },
 
   // ==================== UNDER ARMOUR ====================
