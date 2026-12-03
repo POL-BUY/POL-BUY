@@ -229,43 +229,51 @@ const products = [
     ],
     sizes: ["XS","S","M","L","XL","XXL","XXXL"]
   },
-  {
-    id: "veste-bresil",
-    brand: "Nike",
-    name: "Veste Brésil Itaú",
-    variants: [
-      {
-        color: "Noir",
-        price: 8.45,
-        images: [
+ {
+  id: "veste-bresil-maroc",
+  brand: "Nike",
+  name: "Veste Brésil / Maroc",
+  price: 8.45,
+
+  styles: {
+    "Brésil": {
+      colors: {
+        "Noir": [
           "https://maillotland.com/cdn/shop/files/WhatsApp_Image_2026-08-29_at_21.54.05.jpg?v=1788034462"
-        ]
-      },
-      {
-        color: "Rose",
-        price: 8.45,
-        images: [
+        ],
+        "Rose": [
           "https://maillotland.com/cdn/shop/files/IMG-5587.jpg?v=1789297833"
-        ]
-      },
-      {
-        color: "Beige",
-        price: 8.45,
-        images: [
+        ],
+        "Beige": [
           "https://maillotland.com/cdn/shop/files/Veste_Br_sil_Beige.jpg?v=1788034586"
-        ]
-      },
-      {
-        color: "Vert",
-        price: 8.45,
-        images: [
+        ],
+        "Vert": [
           "https://maillotland.com/cdn/shop/files/5D7DC9F8-EAEE-41ED-B5F2-ACF023339549.jpg?v=1788030700"
         ]
       }
-    ],
-    sizes: ["XS","S","M","L","XL","XXL","XXXL"]
+    },
+
+    "Maroc": {
+      colors: {
+        "Noir": [
+          "https://maillotland.com/cdn/shop/files/Vestenoireauxlogosmarocains.png?v=1794088257&width=1200"
+        ],
+        "Blanc": [
+          "https://xclusivejerseys.com/cdn/shop/files/White_Morocco_hooded_windbreaker_showcase.png?v=1794846451&width=800"
+        ],
+        "Rose": [
+          "https://maillotland.com/cdn/shop/files/Veste_rose_aux_logos_sportifs_ontv.png?v=1794088662&width=1200"
+        ],
+        "Vert": [
+          "https://maillotland.com/cdn/shop/files/Vestesportivementhesurparquetenbois.png?v=1794088214&width=1200"
+        ]
+      }
+    }
   },
 
+  sizes: ["XS", "S", "M", "L", "XL", "XXL", "XXXL"]
+},
+  
   // ==================== NIKE TECH FLEECE ====================
   {
     id: "nike-tech-ensemble",
